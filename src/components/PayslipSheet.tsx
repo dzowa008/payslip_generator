@@ -14,8 +14,9 @@ export function PayslipSheet({ payslip }: PayslipSheetProps) {
   return (
     <div
       id="print-area"
-      className="payslip-paper payslip-shine relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_25px_60px_-15px_rgba(21,42,84,0.25)]"
+      className="payslip-paper relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_25px_60px_-15px_rgba(21,42,84,0.25)] print:border-0 print:shadow-none"
     >
+      <div className="payslip-shine absolute inset-0 rounded-2xl no-print" />
       <div className="h-2 w-full bg-gradient-to-r from-brand-600 via-sky-400 to-brand-800" />
 
       <div className="p-6 sm:p-10">

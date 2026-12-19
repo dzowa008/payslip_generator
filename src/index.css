@@ -89,11 +89,14 @@ body {
   #print-area,
   #print-area * {
     visibility: visible;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
   #print-area {
-    position: absolute;
+    position: fixed;
     inset: 0;
     margin: 0;
+    border-radius: 0 !important;
     box-shadow: none !important;
   }
   .no-print {

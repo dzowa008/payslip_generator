@@ -88,6 +88,16 @@ export default function App() {
     [payslips]
   )
 
+  const payslipsForEmployee = useCallback(
+    (employeeId: string) =>
+      payslips
+        .filter((p) => p.employee_fk === employeeId)
+        .sort((a, b) =>
+          b.period_year - a.period_year || b.period_month - a.period_month
+        ),
+    [payslips]
+  )
+
   const totalNetPayroll = useMemo(
     () => employees.reduce((sum, e) => sum + netSalaryOf(e), 0),
     [employees]
@@ -244,12 +254,14 @@ export default function App() {
                     index={i}
                     onGenerate={generatePayslip}
                     onView={(e) => {
-                      const latest = payslips.find((p) => p.employee_fk === e.id)
-                      if (latest) setOpenPayslip(latest)
-                      else
+                      const history = payslipsForEmployee(e.id)
+                      if (history.length > 0) {
+                        setOpenPayslip(history[0])
+                      } else {
                         showToast(
                           `No payslips for ${e.name} yet — press Generate to create one.`
                         )
+                      }
                     }}
                     historyCount={historyCountFor(employee.id)}
                   />
@@ -268,7 +280,8 @@ export default function App() {
 
       {openPayslip && (
         <PayslipModal
-          payslip={openPayslip}
+          payslips={payslipsForEmployee(openPayslip.employee_fk)}
+          initialId={openPayslip.id}
           onClose={() => setOpenPayslip(null)}
           onDelete={deletePayslip}
           canDelete
