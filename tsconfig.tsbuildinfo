@@ -1,0 +1,1 @@
+{"root":["./src/App.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/components/AddEmployeeModal.tsx","./src/components/EmployeeCard.tsx","./src/components/PayslipModal.tsx","./src/components/PayslipSheet.tsx","./src/components/Scene3DBackground.tsx","./src/hooks/useTilt.ts","./src/lib/supabase.ts"],"version":"5.9.3"}
